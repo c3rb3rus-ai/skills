@@ -12,7 +12,7 @@ Third-party skills and plugins run inside an agent that can read files and run c
 ## Steps
 
 1. **Identify the source**: repo URL, owner, stars and age, license, and the exact commit or release to review. Never review "latest".
-2. **Read every file** in the skill or plugin, not just SKILL.md: scripts, referenced docs, hooks, settings, plugin manifest, MCP config.
+2. **Read every file** in the skill or plugin, not just SKILL.md: scripts, referenced docs, hooks, settings, plugin manifest, MCP config. For a very large target, a declared targeted review is acceptable: say so in the report and name what was read (installer, settings, permissions, hooks, network endpoints, update paths). Never run the target's installer, scripts, hooks or plugin install during review; read them as text.
 3. **Check for**:
    - Shell commands or scripts, especially curl or wget piped to a shell, sudo, package installs, or writes outside the project.
    - Network calls and where data goes.

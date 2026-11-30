@@ -5,7 +5,7 @@ description: "Review a finished work session and propose fixes to the agent's en
 
 # Retro
 
-Adapted from Matt Pocock's retro skill (github.com/mattpocock/skills @ abeeaf9, MIT), vetted 2026-11-24, Low risk, reference text only. Changes: ranked fix ladder (check, standard, navigation, instruction), security-impact field, no-weakening rule.
+Rewritten from ideas in Matt Pocock's retro skill (github.com/mattpocock/skills @ abeeaf9, MIT, Copyright 2026 Matt Pocock), vetted 2026-11-24, Low risk, reference text only. Changes: ranked fix ladder (check, standard, navigation, instruction), security-impact field, no-weakening rule.
 
 Goal: each mistake an agent makes should become harder to make again, ideally impossible.
 

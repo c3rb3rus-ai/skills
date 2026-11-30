@@ -37,6 +37,8 @@ mkdir -p ~/.claude/skills
 cp -r skills/tdd ~/.claude/skills/
 ```
 
+Some skills point to others: grill-with-docs runs grill; tdd points to codebase-design; retro and writing-for-agents point to each other. Copy those together. Each folder carries its own `LICENSE`; keep it with the copy.
+
 Project skills (one repo, shared with collaborators): copy the folder into that repo's `.claude/skills/` instead.
 
 To pin what you reviewed, note the commit you copied from:
