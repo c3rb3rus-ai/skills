@@ -28,8 +28,8 @@ In the default permission mode, Claude Code already prompts for most commands no
 
 ## What it can't stop
 
-- **Read and Edit rules cover Claude Code's file tools, not every shell command.** A `cat`, `cp`, `sed -i` or a script can still read or change a denied path. Keep real secrets out of reach (a password manager, not files in your home folder).
+- **Read and Edit rules don't cover every shell route.** In testing (see [lab-results-2026-12-01.md](lab-results-2026-12-01.md)), Claude Code also applied Read rules to simple shell reads such as `cat .env` and `cp .env copy.txt`. That was not tested for scripts, interpreters, editors or longer pipelines, and a rule only protects the names it matches, not the data inside. Keep real secrets out of reach (a password manager, not files in your home folder).
 - **Bash rules match how a command is written.** Other spellings, wrappers, aliases, variables and new tools can avoid them (for example `rm -fr`, `git -C dir push`, a different interpreter version). Pipes such as `curl ... | bash` are not matched reliably on their own, which is why downloads are in `ask`.
 - **It is not a sandbox.** For autonomous or long-running agents, run them in a VM or container you can snapshot and throw away, with no access to your real credentials.
 
-Rule syntax can change between Claude Code versions. Check the current permissions docs if a rule doesn't appear in `/permissions`.
+Rule syntax and matching can change between Claude Code versions; re-run the lab after major upgrades. Check the current permissions docs if a rule doesn't appear in `/permissions`.
