@@ -1,8 +1,8 @@
 # c3rb3rus skills
 
-Security-focused skills for Claude Code and other agents that read `SKILL.md` files, plus a hardened Claude Code permissions baseline and the vetting reports behind every third-party adaptation.
+Security-focused skills and subagents for Claude Code, plus a hardened Claude Code permissions baseline and the vetting reports behind every third-party adaptation.
 
-Status: **v0.1**. Plain Markdown only: no scripts, hooks, plugins or network calls.
+Status: **v0.2**. Skills are plain Markdown. v0.2 adds four subagents, one hook script (the test-writer guard) and a local install script for them. Both scripts are standard-library Python, make no network calls, never use sudo, and are tested in CI.
 
 ## Why this exists
 
@@ -26,9 +26,32 @@ Agent skills are a supply-chain surface. A skill is text that an agent with file
 | [skill-vetting](skills/skill-vetting/SKILL.md) | Before installing anyone else's skill, plugin, hook or MCP server. | Original |
 | [writing-for-agents](skills/writing-for-agents/SKILL.md) | Writing skills, CLAUDE.md or AGENTS.md files. | Adapted, mattpocock/skills |
 
-## Install (manual copy)
+## Subagents
 
-There is deliberately no install script. Read the skill first, then copy it.
+General-purpose Claude Code subagents for any project. Each reads the current repo's own rules (CLAUDE.md, README, SECURITY.md, specs) instead of carrying project-specific ones. A project agent with the same name in a repo's `.claude/agents/` overrides these.
+
+| Agent | Tools | Use it when |
+|---|---|---|
+| [test-writer](agents/test-writer.md) | Read, Grep, Glob, Edit, Write, Bash, behind a guard hook | Writing the failing test first. The [guard](hooks/test_writer_guard.py) limits it to files in `tests/` or `test/` and to `pytest`, `npm test`, `npx --no vitest run`, `git status` and `git diff`, and blocks on any error (fail closed). |
+| [reviewer](agents/reviewer.md) | Read, Grep, Glob | Reviewing a change for correctness against the repo's own rules, from a fresh context. |
+| [security-reviewer](agents/security-reviewer.md) | Read, Grep, Glob | Reviewing a change for security. It has no shell, so attack strings in its notes can't run. |
+| [spec-checker](agents/spec-checker.md) | Read, Grep, Glob | Checking an implementation against its spec, requirement by requirement. |
+
+Why the tool lists matter: when the main session runs in `auto`, `acceptEdits` or `bypassPermissions` mode, a subagent's own `permissionMode` is ignored. Its tool list and hooks are the real limits, so the tests check them.
+
+Install or update (agents and hooks only; it installs no skills):
+
+```bash
+python3 install.py            # dry run: shows what would change, writes nothing
+python3 install.py --apply    # copies agents/ and hooks/ into ~/.claude
+python3 install.py --check    # exits 1 if the installed copies differ from this checkout
+```
+
+Read [install.py](install.py) first. It copies local files only, backs up anything it overwrites to `~/.claude/backups/`, never deletes, and stops if a target is a symlink. Start a new Claude Code session afterwards.
+
+## Install skills (manual copy)
+
+Read the skill first, then copy it.
 
 Personal skills (all projects), Linux or macOS:
 
