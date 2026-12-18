@@ -25,6 +25,7 @@ Agent skills are a supply-chain surface. A skill is text that an agent with file
 | [retro](skills/retro/SKILL.md) | Reviewing a session and turning mistakes into checks, not more instructions. | Rewritten from ideas in mattpocock/skills |
 | [skill-vetting](skills/skill-vetting/SKILL.md) | Before installing anyone else's skill, plugin, hook or MCP server. | Original |
 | [writing-for-agents](skills/writing-for-agents/SKILL.md) | Writing skills, CLAUDE.md or AGENTS.md files. | Adapted, mattpocock/skills |
+| [job-search](skills/job-search/SKILL.md) | Running a job hunt: verify postings on the employer's site, tailor only from verified claims, never submit or send without the user's yes. | Original |
 
 ## Subagents
 
