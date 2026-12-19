@@ -12,6 +12,7 @@ This repository is MIT licensed (see [LICENSE](LICENSE)). Some skills are adapte
 | grill | mattpocock/skills, grilling skill | `abeeaf9` | MIT, Copyright 2026 Matt Pocock | Ideas only, rewritten |
 | retro | mattpocock/skills, retro skill | `abeeaf9` | MIT, Copyright 2026 Matt Pocock | Ideas only, rewritten |
 | skill-vetting | none | | MIT (this repo) | Original |
+| job-search | none | | MIT (this repo) | Original |
 
 The full upstream licence text is in [LICENSES/mattpocock-skills-MIT.txt](LICENSES/mattpocock-skills-MIT.txt). Each skill folder also carries a `LICENSE` file with the notices that apply to it, so a single copied folder keeps them.
 
