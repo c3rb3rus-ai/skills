@@ -1,0 +1,53 @@
+# Blocks commits that carry an unapproved author/committer identity or a
+# denied term (real names, personal emails) in a commit message or added line.
+# Security notes:
+# - The denied terms live only in the JSAI_DENY_TERMS Actions secret, never in
+#   the repo. If the secret is missing the job fails closed.
+# - The guard reports commit or file:line only, never the matched value.
+# - Actions are pinned to full commit SHAs; the token is read-only and
+#   checkout doesn't keep it on disk.
+name: identity-guard
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: identity-guard-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  identity-guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Check commit identities and denied terms
+        env:
+          JSAI_DENY_TERMS: ${{ secrets.JSAI_DENY_TERMS }}
+          EVENT: ${{ github.event_name }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+          PR_HEAD: ${{ github.event.pull_request.head.sha }}
+          PUSH_BEFORE: ${{ github.event.before }}
+          PUSH_AFTER: ${{ github.event.after }}
+        run: |
+          if [ "$EVENT" = "pull_request" ]; then
+            base="$PR_BASE"; head="$PR_HEAD"
+          else
+            base="$PUSH_BEFORE"; head="$PUSH_AFTER"
+            # A brand-new ref has no "before"; check just the pushed commit.
+            if [ "$base" = "0000000000000000000000000000000000000000" ]; then
+              base="$(git rev-parse "$head~1")"
+            fi
+          fi
+          python ci/identity_guard.py "$base" "$head"
