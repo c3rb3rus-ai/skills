@@ -2,7 +2,7 @@
 
 Security-focused skills and subagents for Claude Code, plus a hardened Claude Code permissions baseline and the vetting reports behind every third-party adaptation.
 
-Status: **v0.2**. Skills are plain Markdown. v0.2 adds four subagents, one hook script (the test-writer guard) and a local install script for them. Both scripts are standard-library Python, make no network calls, never use sudo, and are tested in CI.
+Status: **v0.3**. Skills are plain Markdown. v0.2 added four subagents, one hook script (the test-writer guard) and a local install script for them; v0.3 adds the options-sweep skill and a CI identity guard. All scripts are standard-library Python, make no network calls, never use sudo, and are tested in CI.
 
 ## Why this exists
 
