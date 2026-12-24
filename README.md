@@ -2,7 +2,7 @@
 
 Security-focused skills and subagents for Claude Code, plus a hardened Claude Code permissions baseline and the vetting reports behind every third-party adaptation.
 
-Status: **v0.3**. Skills are plain Markdown. v0.2 added four subagents, one hook script (the test-writer guard) and a local install script for them; v0.3 adds the options-sweep skill and a CI identity guard. All scripts are standard-library Python, make no network calls, never use sudo, and are tested in CI.
+Status: **v0.3**. Skills are plain Markdown. v0.2 added four subagents, one hook script (the test-writer guard) and a local install script for them; v0.3 adds the options-sweep skill, a CI identity guard and a local pre-push guard. All scripts are standard-library Python, make no network calls, never use sudo, and are tested in CI.
 
 ## Why this exists
 
@@ -77,6 +77,25 @@ Start a new Claude Code session to pick the skill up. On claude.ai, a skill fold
 ## Settings baseline
 
 [settings/claude-code-settings.json](settings/claude-code-settings.json) is a permissions baseline for `~/.claude/settings.json`. Read [settings/README.md](settings/README.md) for what each rule does, what it can't stop, and how to merge it with your own settings.
+
+## Pre-push guard
+
+Anything pushed to a public repo is visible at once, even on a branch, so CI checks come too late to stop a leak. [ci/pre_push_guard.py](ci/pre_push_guard.py) is a local git `pre-push` hook that refuses a push before anything is sent when the pushed commits:
+
+- carry history from another repository (any root commit that isn't already a root of the remote's `main`), such as a private repo or a branch built on one, or
+- fail the same checks as the CI identity guard: an unapproved author or committer, or a denied term in a commit message or added line.
+
+The denied terms are never written to disk. The hook runs the command in `git config prepushguard.termsCommand` (for example a password manager CLI that prints a secure note) and refuses the push if that setting is missing, the command fails, or it prints nothing usable. It reports only the ref, commit or file:line, never the matched term. Standard-library Python, no network calls of its own; tested end to end through real `git push` runs in CI.
+
+Install it in a clone that pushes to a public repo:
+
+```bash
+printf '#!/bin/sh\nexec python3 -I "$(git rev-parse --show-toplevel)/ci/pre_push_guard.py" "$@"\n' > .git/hooks/pre-push
+chmod +x .git/hooks/pre-push
+git config prepushguard.termsCommand 'bw get notes "deny terms" --nointeraction'
+```
+
+A clone that only downloads should have pushing turned off instead: `git remote set-url --push origin DISABLED`.
 
 ## Vetting reports
 
